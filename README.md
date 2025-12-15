@@ -15,12 +15,12 @@ https://github.com/cbc-univie/mace
 ## How to install this:
 
 ```
-git clone git@github.com:cbc-univie/asfe-4D.git
-git clone git@github.com:cbc-univie/openmm-ml.git
+git clone git@github.com:cbc-univie/anchor-4D.git
+git clone git@github.com:cbc-univie/openmm-ml-anchor-4D.git
 git clone git@github.com:cbc-univie/mace.git
 
-mamba create -n alchemical_nnp python=3.12
-mamba activate alchemical_nnp
+mamba create -n anchor-4D python=3.12
+mamba activate anchor-4D
 mamba install pytorch=2.5.1 pytorch-gpu openmm-torch cudatoolkit nnpops -c conda-forge
 
 cd openmm-ml/
