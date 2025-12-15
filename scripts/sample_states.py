@@ -3,7 +3,7 @@ import argparse
 import socket  # For getting the hostname
 from openmmml import MLPotential
 from openmm.app import Simulation, StateDataReporter, PDBFile, DCDReporter
-from openmm import LangevinIntegrator, unit, Platform, MonteCarloBarostat
+from openmm import LangevinIntegrator, unit, Platform, MonteCarloBarostat, CustomExternalForce
 import torch
 import warnings
 warnings.filterwarnings("ignore")
@@ -12,7 +12,71 @@ warnings.filterwarnings("ignore")
 hostname = socket.gethostname()
 print(f"Running on node: {hostname}")
 
+
+
+
+
+# --------------------------------------------------------------
+# --------------------------------------------------------------
+# --------------------------------------------------------------
+# Function to add position restraint
+0# -------------------------------------------------------------
+# --------------------------------------------------------------
+# --------------------------------------------------------------
+def set_position_restraint(add_restraint=True, pdb: PDBFile = None, atom_species: str = "C1" , residue_name: str = "SO1", force_constant: float = 100.0, r_0: float = 0.05):
+    """
+        Adds a position restraint to the system for atoms of a specified species.
+        Parameters:
+        - add_restraint (bool): If True, adds the restraint; if False, does nothing.
+        - atom_species (str): The name of the atom species to which the restraint will be applied.
+        - force_constant (float): The force constant for the restraint in kcal/mol/A^2.
+    """
+
+
+    if not add_restraint:
+        return
+    print(">>> position restraint is being added")
+    # restraint = CustomExternalForce(
+    #     "k * periodicdistance(x, y, z, x0, y0, z0)^2"
+    # )
+    restraint = CustomExternalForce("0.5 * k * (periodicdistance(x, y, z, x0, y0, z0) - r0)^2")
+
+    k_value = force_constant * unit.kilocalories_per_mole / unit.angstrom**2
+    restraint.addGlobalParameter("k", k_value)
+
+    r_value = r_0 * unit.nanometer
+    restraint.addGlobalParameter("r0", r_value)
+    system.addForce(restraint)
+
+    # Force constant (kJ/mol/nm^2)
+    
+    # restraint.addGlobalParameter("k", k_value)
+
+    # Parameters for anchor position
+    restraint.addPerParticleParameter("x0")
+    restraint.addPerParticleParameter("y0")
+    restraint.addPerParticleParameter("z0")
+
+    # Anchor position for all atoms with name C
+    for atom in pdb.getTopology().atoms():
+        if atom.name == atom_species and atom.residue.name == residue_name:
+            pos = pdb.positions[atom.index]
+            # Change units from Angstrom to Nanometer
+            x0 = pos.x 
+            y0 = pos.y 
+            z0 = pos.z 
+            restraint.addParticle(atom.index, [x0, y0, z0])
+            print(f"Restraint set for atom {atom.index} ({atom.name}) on coordinates: ({x0}, {y0}, {z0}) nm")
+
+
+
+
+
+# --------------------------------------------------------------
+# --------------------------------------------------------------
 # Parse command-line arguments
+# --------------------------------------------------------------
+# --------------------------------------------------------------
 parser = argparse.ArgumentParser(
     description="Run an OpenMM simulation with MLPotential."
 )
@@ -47,6 +111,8 @@ model_size = args.model_size
 default_dtype = args.default_dtype
 timestep = args.timestep * unit.picoseconds #0.0005
 tag = args.tag
+add_restraint = True
+force_constant = 100.0  # in kcal/mol/A^2
 
 # File names
 trajectory_filename = f"trajectory_lambda_{lamb:.4f}_{tag}.dcd"
@@ -68,8 +134,10 @@ atom_groups = torch.zeros(len(pdb.positions), dtype=torch.long)
 
 for i, atom in enumerate(pdb.topology.atoms()):
     residue_name = atom.residue.name
-    if residue_name in {"UNK"}:
-        atom_groups[i] = 1  # Group for lignad
+    if residue_name in {"SO1"}:
+        atom_groups[i] = 1  # Group for lignad1
+    elif residue_name in {"SO2"}:
+        atom_groups[i] = 2  # Group for lignad2
     else:
         atom_groups[i] = 0  # Group for solvent
 
@@ -84,7 +152,7 @@ if not torch.any(atom_groups == 1):
 temperature = 300 * unit.kelvin
 pressure = 1.0 * unit.atmosphere
 friction = 1.0 / unit.picoseconds
-simulation_time = 1.0 * unit.nanoseconds
+simulation_time =  1.0 * unit.nanoseconds #1.0 * unit.nanoseconds
 save_interval = 0.25 * unit.picoseconds
 
 # Initialize the CUDA platform
@@ -103,6 +171,19 @@ potential = MLPotential(
 
 # Create the OpenMM system
 system = potential.createSystem(pdb.topology)
+
+
+# ------------------------------------------------------------
+# ------------------------------------------------------------
+# ------------------------------------------------------------
+# Positions restraint for C, O atoms in solutes
+# ------------------------------------------------------------
+set_position_restraint(add_restraint = add_restraint, pdb=pdb, atom_species = "C1", residue_name = "SO1", force_constant = force_constant)
+set_position_restraint(add_restraint = add_restraint, pdb=pdb, atom_species = "O", residue_name = "SO2", force_constant = force_constant)
+# ------------------------------------------------------------
+# ------------------------------------------------------------
+# ------------------------------------------------------------
+# ------------------------------------------------------------
 
 # Ensure periodic boundary conditions are enabled
 assert (

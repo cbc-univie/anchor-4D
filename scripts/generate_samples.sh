@@ -8,7 +8,7 @@ system_name="ethane"
 model_size='small' #medium
 default_dtype='float32' #float64
 shifting_style="linear_to_cutoff" #('4D' '4D_to_cutoff' 'linear' 'linear_to_cutoff')
-run=1
+run=2
 timestep=0.001
 tag="v1"
 
@@ -17,12 +17,16 @@ script_path="../../../../scripts/sample_states.py"
 
 # Input PDB file
 ############ for production runs
-pdb_file="../../input/${system_name}_waterbox_equil.pdb"
+# pdb_file="../../input/${system_name}_waterbox_equil.pdb"
+pdb_file="../../input/${system_name}_waterbox_overlap.pdb"
 output_dir="${base_dir}/${system_name}/${shifting_style}_${default_dtype}_run${run}/trajs/"
 lamb_values=( 0.0 0.05263158 0.10526316 0.15789474 0.21052632
        0.26315789 0.31578947 0.36842105 0.42105263 0.47368421 
-       0.57894737 0.68421053
-       0.78947368 0.89473684 1.0 )
+       0.52631579 0.57894737 0.63157895 0.68421053 0.73684211
+       0.78947368 0.84210526 0.89473684 0.94736842 1.0 )
+
+       
+
 
 
 mkdir -p "$output_dir"
@@ -54,11 +58,11 @@ for lamb in "${lamb_values[@]}"; do
 #SBATCH --job-name=r${lamb}_${system_name}_${shifting_style}_${tag}   # Job name
 #SBATCH --output=r${lamb}_${tag}.log                # Output log file
 #SBATCH --error=r${lamb}_${tag}.err                 # Error log file
-#SBATCH --p 4090
+#SBATCH -p ADA
 
 # Load any required modules
 source ~/miniconda3/etc/profile.d/conda.sh
-conda activate alchemical_nnp
+conda activate anchor_4D
 
 # Execute the script
 python $script_path --lamb $lamb --pdb $pdb_file --shifting $shifting_style --model_size $model_size --default_dtype $default_dtype --timestep $timestep --tag $tag

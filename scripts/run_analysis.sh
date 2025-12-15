@@ -1,17 +1,20 @@
 #!/bin/bash
-#SBATCH --job-name=methanol_analysis 
-#SBATCH --output=methanol_analysis.log
-#SBATCH --error=methanol_analysis.err
-#SBATCH -p 4090
+#SBATCH --job-name=ethane_analysis 
+#SBATCH --output=ethane_analysis.log
+#SBATCH --error=ethane_analysis.err
+#SBATCH -p ADA
 
 # Load Conda ########################################
 source ~/miniconda3/etc/profile.d/conda.sh
-conda activate alchemical_nnp
+conda activate anchor_4D
 
-base_dir='asfe-4D'
+base_dir='..'
 shifting_style="linear_to_cutoff"
 default_dtype="float32"
-run=1
+run=2
+
+# example usage
+# sbatch run_analysis.sh --system_name ethane --version v1 --method bar 
 
 ###########################
 # Parse labeled arguments #
@@ -67,18 +70,18 @@ mkdir -p ${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run$
 cd ${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run${run}/analysis_${version}
 
 input_dir="${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run${run}/input"
-traj_dir="${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run${run}/trajs"
-pdb_file="${input_dir}/${system_name}_waterbox_equil.pdb"
+traj_dir="../trajs"
+pdb_file="../../input/${system_name}_waterbox_overlap.pdb"
 trajectory_template="${traj_dir}/trajectory_lambda_{:.4f}_${version}.dcd"
 lamb_values=( 0.0 0.05263158 0.10526316 0.15789474 0.21052632
        0.26315789 0.31578947 0.36842105 0.42105263 0.47368421 
-       0.57894737 0.68421053
-       0.78947368 0.89473684 1.0 )
+       0.52631579 0.57894737 0.63157895 0.68421053 0.73684211
+       0.78947368 0.84210526 0.89473684 0.94736842 1.0 )
 
 temperature=300
 
-script_path="${base_dir}/scripts/calculate_asfe.py"
-
+script_path="../../../../scripts/calculate_asfe.py"
+echo "Script path: $script_path"
 ###########################
 # Build Python command
 ###########################
