@@ -22,7 +22,7 @@ mamba create -n anchor-4D python=3.12
 mamba activate anchor-4D
 mamba install pytorch=2.5.1 pytorch-gpu openmm-torch cudatoolkit nnpops -c conda-forge
 
-cd openmm-ml/
+cd openmm-ml-anchor-4D/
 pip install .
 cd ../mace/
 pip install .
