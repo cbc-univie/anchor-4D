@@ -1,7 +1,6 @@
-## Architecture independent absolute solvation free energy calculations with neural network potentials
-
 ## Anchor-4D
 
+### old
 This repository contains information and instructions on how to install and run our alchemical transofrmations for NNPs code with the MACE-OFF23 potential.
 We need a combination of several packages. 
 This repository only contains required information, input data, sample and analysis scripts. The actual code and used packages are stored in two other (forked) repositories:
@@ -9,7 +8,7 @@ This repository only contains required information, input data, sample and analy
 We forked the openmm-ml and the mace github repositories and made some adjustments. You need both packages to get the entire set-up running.
 You will need:
 
-https://github.com/cbc-univie/openmm-ml and 
+https://github.com/cbc-univie/openmm-ml-anchor-4D and 
 https://github.com/cbc-univie/mace
 
 ## How to install this:
