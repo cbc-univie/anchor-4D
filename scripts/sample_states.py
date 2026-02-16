@@ -212,6 +212,7 @@ integrator = LangevinIntegrator(temperature, friction, timestep)
 # Set up the simulation
 simulation = Simulation(pdb.topology, system, integrator, platform)
 simulation.context.setPositions(pdb.positions)
+simulation.context.setVelocitiesToTemperature(temperature)
 
 # Set up reporters for DCD and energy data
 simulation.reporters.append(

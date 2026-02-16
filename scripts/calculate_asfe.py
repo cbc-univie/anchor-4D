@@ -219,8 +219,10 @@ def calculate_free_energies(
 
     for i, atom in enumerate(pdb.topology.atoms()):
         residue_name = atom.residue.name
-        if residue_name in {"UNK"}:
-            atom_groups[i] = 1  # Group for lignad
+        if residue_name in {"SO1"}:
+            atom_groups[i] = 1  # Group for lignad1
+        elif residue_name in {"SO2"}:
+            atom_groups[i] = 2  # Group for ligand2
         else:
             atom_groups[i] = 0  # Group for solvent
 
@@ -364,7 +366,7 @@ def calculate_free_energies(
                     pickle.dump({"u_kn": u_kn, "N_k_array": N_k_array}, f)
                 
         try:
-            mbar = pymbar.MBAR(u_kn, N_k_array, initialize='BAR', verbose=True)
+            mbar = pymbar.MBAR(u_kn, N_k_array, initialize='zeros', verbose=True)
             if method == "mbar":
                 overlap_matrix = mbar.compute_overlap()["matrix"]
                 weight_matrix = mbar.W_nk

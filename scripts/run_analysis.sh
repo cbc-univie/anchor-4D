@@ -1,20 +1,20 @@
 #!/bin/bash
-#SBATCH --job-name=ethane_analysis 
-#SBATCH --output=ethane_analysis.log
-#SBATCH --error=ethane_analysis.err
-#SBATCH -p ADA
+#SBATCH --job-name=acetone_acetamide3 
+#SBATCH --output=acetone_acetamide3.log
+#SBATCH --error=acetone_acetamide3.err
+#SBATCH -p 4090,ADA
 
 # Load Conda ########################################
 source ~/miniconda3/etc/profile.d/conda.sh
-conda activate anchor_4D
+conda activate anchor-4D
 
 base_dir='..'
 shifting_style="linear_to_cutoff"
 default_dtype="float32"
-run=2
+# run=1
 
 # example usage
-# sbatch run_analysis.sh --system_name ethane --version v1 --method bar 
+# sbatch run_analysis.sh --system_name toluene_tetrahydrofurane --version v1 --method bar --run 1
 
 ###########################
 # Parse labeled arguments #
@@ -25,6 +25,7 @@ while [[ $# -gt 0 ]]; do
         --system_name) system_name="$2"; shift 2 ;;
         --version) version="$2"; shift 2 ;;
         --method) method="$2"; shift 2 ;;
+	--run) run="$2"; shift 2 ;;
         --start_index) start_index="$2"; shift 2 ;;
         --lambda_range)
             lambda_range_start="$2"
@@ -38,8 +39,8 @@ done
 ###########################
 # Validate required inputs
 ###########################
-if [[ -z "$system_name" || -z "$version" || -z "$method" ]]; then
-    echo "Error: --system_name, --version, and --method are required."
+if [[ -z "$system_name" || -z "$version" || -z "$method" || -z "$run" ]]; then
+    echo "Error: --system_name, --version, --method and --run are required."
     exit 1
 fi
 
@@ -58,7 +59,7 @@ echo "#################################################"
 echo "Running analysis for system: $system_name"
 echo "#################################################"
 
-lock_file="${system_name}_${version}_${method}.lock"
+lock_file="lock/${system_name}_${version}_${method}_${run}.lock"
 if [ -f "$lock_file" ]; then
     echo "System ${system_name} is already being processed. Exiting."
     exit 1
@@ -71,7 +72,7 @@ cd ${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run${run}/
 
 input_dir="${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run${run}/input"
 traj_dir="../trajs"
-pdb_file="../../input/${system_name}_waterbox_overlap.pdb"
+pdb_file="../../input/${system_name}_overlapping_box.pdb"
 trajectory_template="${traj_dir}/trajectory_lambda_{:.4f}_${version}.dcd"
 lamb_values=( 0.0 0.05263158 0.10526316 0.15789474 0.21052632
        0.26315789 0.31578947 0.36842105 0.42105263 0.47368421 
