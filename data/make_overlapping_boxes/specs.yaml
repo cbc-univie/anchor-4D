@@ -1,0 +1,109 @@
+sol1:
+  sol1: "water"
+  anchor1: "O"  
+  helper1: "H2" # won't work with H, immediate crash at lambda = 1
+sol2:
+  sol2: "ethane"
+  anchor2: "C1"
+  helper2: "C2"
+
+# sol1:
+#   sol1: "toluene"
+#   anchor1: "CZ"
+#   helper1: "CG"
+# sol2:
+#   sol2: "tetrahydrofurane"
+#   anchor2: "O"
+#   helper2: "C2"
+
+# sol1:
+#   sol1: "acetone"
+#   anchor1: "C1"
+#   helper1: "O"
+# sol2:
+#   sol2: "acetamide"
+#   anchor2: "C1"
+#   helper2: "O"
+
+# sol1:
+#   sol1: "methylthiol"
+#   anchor1: "C1"
+#   helper1: "S1"
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
+
+
+# sol1:
+#   sol1: "phenol"
+#   anchor1: "CZ"
+#   helper1: "CG"
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
+
+
+# sol1:
+#   sol1: "ethanol"
+#   anchor1: "C2"
+#   helper1: "C1"
+# sol2:
+#   sol2: "methane"
+#   anchor2: "C1"
+#   helper2: "H2"
+
+
+# sol1:
+#   sol1: "methane"
+#   anchor1: "C1"
+#   helper1: "H2"
+# sol2:
+#   sol2: "ethanol"
+#   anchor2: "C2"
+#   helper2: "C1"
+
+
+
+# sol1:
+#   sol1: "water"
+#   anchor1: "O"  
+#   helper1: "H"
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
+
+
+
+# sol1:
+#   sol1: "toluene"
+#   anchor1: "CZ"
+#   helper1: "CG"
+# sol2:
+#   sol2: "phenol"
+#   anchor2: "CZ"
+#   helper2: "CG"
+
+
+
+
+# sol1:
+#   sol1: "ethane"
+#   anchor1: "C1"
+#   helper1: "C2"
+# sol2:
+#   sol2: "methanol"
+#   anchor2: "C"
+#   helper2: "OH"
+
+
+# sol1:
+#   sol1: "ethane"
+#   anchor1: "C1"
+#   helper1: "C2"
+# sol2:
+#   sol2: "water"
+#   anchor2: "O"
+#   helper2: "H"
