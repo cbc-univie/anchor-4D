@@ -87,6 +87,9 @@ parser.add_argument(
     "--pdb", type=str, required=True, help="Path to the input PDB file."
 )
 parser.add_argument(
+    "--sim_len", type=str, required=True, help="Simulation length in picoseconds."
+)
+parser.add_argument(
     "--model_size", type=str, required=True, help="Model size of mace model (small/medium/large)."
 )
 parser.add_argument(
@@ -101,6 +104,13 @@ parser.add_argument(
 parser.add_argument(
     "--tag", type=str, required=True, help="version tag for the simulation."
 )
+parser.add_argument(
+    "--anchor_sol1", type=str, required=True, help="Anchor atom for solute 1."
+)
+parser.add_argument(
+    "--anchor_sol2", type=str, required=True, help="Anchor atom for solute 2."
+)
+
 args = parser.parse_args()
 
 # Command-line inputs
@@ -111,8 +121,12 @@ model_size = args.model_size
 default_dtype = args.default_dtype
 timestep = args.timestep * unit.picoseconds #0.0005
 tag = args.tag
+simulation_time = float(args.sim_len) * unit.picoseconds  # Convert to picoseconds
 add_restraint = True
 force_constant = 100.0  # in kcal/mol/A^2
+
+anchor_sol1 = args.anchor_sol1
+anchor_sol2 = args.anchor_sol2  
 
 # File names
 trajectory_filename = f"trajectory_lambda_{lamb:.4f}_{tag}.dcd"
@@ -152,7 +166,7 @@ if not torch.any(atom_groups == 1):
 temperature = 300 * unit.kelvin
 pressure = 1.0 * unit.atmosphere
 friction = 1.0 / unit.picoseconds
-simulation_time =  1.0 * unit.nanoseconds #1.0 * unit.nanoseconds
+# simulation_time =  1.0 * unit.nanoseconds #1.0 * unit.nanoseconds
 save_interval = 0.25 * unit.picoseconds
 
 # Initialize the CUDA platform
@@ -178,8 +192,8 @@ system = potential.createSystem(pdb.topology)
 # ------------------------------------------------------------
 # Positions restraint for C, O atoms in solutes
 # ------------------------------------------------------------
-set_position_restraint(add_restraint = add_restraint, pdb=pdb, atom_species = "C1", residue_name = "SO1", force_constant = force_constant)
-set_position_restraint(add_restraint = add_restraint, pdb=pdb, atom_species = "O", residue_name = "SO2", force_constant = force_constant)
+set_position_restraint(add_restraint = add_restraint, pdb=pdb, atom_species = anchor_sol1, residue_name = "SO1", force_constant = force_constant)
+set_position_restraint(add_restraint = add_restraint, pdb=pdb, atom_species = anchor_sol2, residue_name = "SO2", force_constant = force_constant)
 # ------------------------------------------------------------
 # ------------------------------------------------------------
 # ------------------------------------------------------------
