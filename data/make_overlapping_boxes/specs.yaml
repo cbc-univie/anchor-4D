@@ -1,11 +1,20 @@
 sol1:
-  sol1: "water"
-  anchor1: "O"  
-  helper1: "H2" # won't work with H, immediate crash at lambda = 1
+  sol1: "methane"
+  anchor1: "C1"
+  helper1: "H2"
 sol2:
   sol2: "ethane"
   anchor2: "C1"
   helper2: "C2"
+
+# sol1:
+#   sol1: "water"
+#   anchor1: "O"  
+#   helper1: "H2" # won't work with H, immediate crash at lambda = 1
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
 
 # sol1:
 #   sol1: "toluene"
