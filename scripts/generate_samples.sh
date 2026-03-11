@@ -5,10 +5,10 @@ base_dir="../data"
 
 
 ########### System specs
-system_name="water_ethane"
-anchor_sol1="O"
+system_name="methanol_ethanol"
+anchor_sol1="C1"
 anchor_sol2="C1"
-run=3
+run=1
 sim_len=1000  # in ps
 #########################
 

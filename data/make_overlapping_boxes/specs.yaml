@@ -1,11 +1,20 @@
 sol1:
-  sol1: "methane"
-  anchor1: "C1"
-  helper1: "H2"
+  sol1: "methanol"
+  anchor1: "C"
+  helper1: "OH"
 sol2:
-  sol2: "ethane"
-  anchor2: "C1"
-  helper2: "C2"
+  sol2: "ethanol"
+  anchor2: "C2"
+  helper2: "C1"
+
+# sol1:
+#   sol1: "methane"
+#   anchor1: "C1"
+#   helper1: "H2"
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
 
 # sol1:
 #   sol1: "water"
