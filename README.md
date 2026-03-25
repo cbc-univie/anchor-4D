@@ -29,19 +29,21 @@ pip install .
 
 ## Sampling
 
-The data folder contains pdb files for all small solute boxes we used for the [paper](https://chemrxiv.org/engage/chemrxiv/article-details/6812638f50018ac7c5da3dd1).
+The data folder contains pdb files for all equilibrated small solute boxes we used for ASFE calculations in the paper. The data/make_overlapping_boxes/ contains a script that constructs initial coordinates for RSFE computation from the equilibrated boxes. Details on how to use this are stored in data/make_overlapping_boxes/docu.txt.
 The script folder contains both the sampling scripts (slurm submit and python script) and the analysis scripts (slurm submit and python scripts.)
-The submit script writes and runs submit scripts for all lambda states. To run this, go to the asfe-4D/scripts/ folder and execute:
+The submit script writes and runs submit scripts for all lambda states. To run this, go to the anchor-4D/scripts/ folder and execute:
 
 ```
 bash generate_samples.sh
 ```
 
-If you want to run a single job for one lambda state, you can run (e.g. for ethane):
+If you want to run a single job for one lambda state, you can run (e.g. for ethane to water):
 
 ```
-python sample_states.py --lamb 0.0 --pdb ../data/ethane/input/ethane_waterbox_equil.pdb --shifting linear_to_cutoff --model_size small --default_dtype float32 --timestep 0.001 --tag v1
+python sample_states.py --lamb 0.0 --pdb ../data/ethane_water/input/ethane_water_overlapping_box.pdb --anchor_sol1 C1 --anchor_sol2 O --shifting linear_to_cutoff --model_size small --default_dtype float32 --timestep 0.001 --tag v1
 ```
+
+Note that this only works if you have first constructed initial coordinates in data/make_overlapping_boxes/ .
 
 In the `generate_samples.sh` script you can define your lambda-schedule, the shifting style, model size, precision and the time step for the simulation.
 
@@ -59,14 +61,10 @@ Make sure to set the correct `base` directory path inside the script.
 Example usage:
 
 ```
-sbatch run_analysis.sh --system_name ethane --version v1 --method bar 
-sbatch run_analysis.sh --system_name ethane --version v1 --method mbar 
-sbatch run_analysis.sh --system_name ethane --version v1 --method mbar_filtered --start_index 6000 --lambda_range 0 4
+sbatch run_analysis.sh --system_name toluene_tetrahydrofurane --version v1 --method bar --run 1
+sbatch run_analysis.sh --system_name toluene_tetrahydrofurane --version v1 --method mbar --run 1
+sbatch run_analysis.sh --system_name toluene_tetrahydrofurane --version v1 --method mbar_filtered --run 1 --start_index 6000 --lambda_range 0 4
 ```
 
 The MBAR analysis produces an overlap matrix and a weight matrix, as well as a .pkl file containing the u_kn matrix and N_k array, which were used for the free energy estimation. The free energy result is printed to a .txt file.
 The BAR analysis saves .pkl files for all lambda pairs containing the u_kn matrix and N_k array. The pairwiese free energy differences are printed to a .txt file and need to be summed up to get the final free energy estimate.
-
-Pre-print:
-
-https://chemrxiv.org/engage/chemrxiv/article-details/6812638f50018ac7c5da3dd1
