@@ -5,17 +5,17 @@ base_dir="../data"
 
 
 ########### System specs
-system_name="methanol_ethanol"
+system_name="methane_ethane"
 anchor_sol1="C1"
 anchor_sol2="C1"
-run=3
+run=1
 sim_len=1000  # in ps
 #########################
 
 
 model_size='small' #medium
 default_dtype='float32' #float64
-shifting_style="linear_to_cutoff" #('4D' '4D_to_cutoff' 'linear' 'linear_to_cutoff')
+shifting_style="linear_to_cutoff"
 timestep=0.001
 tag="v1"
 
