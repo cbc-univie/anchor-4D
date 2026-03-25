@@ -47,6 +47,8 @@ The submit script writes and runs submit scripts for all lambda states. To run t
 bash generate_samples.sh
 ```
 
+Note that in the generate_samples.sh file you need to specify the anchor atoms for both solutes (we recommend using the anchor atoms that were used to contruct initial coordinates, see data/make_overlapping_boxes/sepcs.yaml).
+
 If you want to run a single job for one lambda state, you can run (e.g. for ethane to water):
 
 ```
