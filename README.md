@@ -73,9 +73,9 @@ Make sure to set the correct `base` directory path inside the script.
 Example usage:
 
 ```
-sbatch run_analysis.sh --system_name toluene_tetrahydrofurane --version v1 --method bar --run 1
-sbatch run_analysis.sh --system_name toluene_tetrahydrofurane --version v1 --method mbar --run 1
-sbatch run_analysis.sh --system_name toluene_tetrahydrofurane --version v1 --method mbar_filtered --run 1 --start_index 6000 --lambda_range 0 4
+sbatch run_analysis.sh --system_name methane_ethane --version v1 --method bar --run 1
+sbatch run_analysis.sh --system_name methane_ethane --version v1 --method mbar --run 1
+sbatch run_analysis.sh --system_name methane_ethane --version v1 --method mbar_filtered --run 1 --start_index 6000 --lambda_range 0 4
 ```
 
 The MBAR analysis produces an overlap matrix and a weight matrix, as well as a .pkl file containing the u_kn matrix and N_k array, which were used for the free energy estimation. The free energy result is printed to a .txt file.
