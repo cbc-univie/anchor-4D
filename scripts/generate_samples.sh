@@ -8,7 +8,7 @@ base_dir="../data"
 system_name="methanol_ethanol"
 anchor_sol1="C1"
 anchor_sol2="C1"
-run=1
+run=3
 sim_len=1000  # in ps
 #########################
 
@@ -28,6 +28,7 @@ script_path="../../../../scripts/sample_states.py"
 pdb_file="../../input/${system_name}_overlapping_box.pdb"
 output_dir="${base_dir}/${system_name}/${shifting_style}_${default_dtype}_run${run}/trajs/"
 # lamb_values=( 0.0 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.0 )
+
 
 
 lamb_values=( 0.0 0.05263158 0.10526316 0.15789474 0.21052632

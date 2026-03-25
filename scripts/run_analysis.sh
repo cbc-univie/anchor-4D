@@ -1,8 +1,8 @@
 #!/bin/bash
-#SBATCH --job-name=acetone_acetamide3 
-#SBATCH --output=acetone_acetamide3.log
-#SBATCH --error=acetone_acetamide3.err
-#SBATCH -p 4090,ADA
+#SBATCH --job-name=methanol_ethanol3 
+#SBATCH --output=methanol_ethanol3.log
+#SBATCH --error=methanol_ethanol3.err
+#SBATCH -p ADA
 
 # Load Conda ########################################
 source ~/miniconda3/etc/profile.d/conda.sh
