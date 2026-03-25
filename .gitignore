@@ -1,0 +1,6 @@
+scripts/*err
+scripts/*log
+scripts/lock
+
+tests/
+debugging/
