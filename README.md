@@ -27,7 +27,7 @@ cd ../mace/
 pip install .
 ```
 
-## Data and initial coordinates set-up
+## Data and initial coordinates 
 
 The data folder contains pdb files for all equilibrated small solute boxes we used for ASFE calculations in the paper. The data/make_overlapping_boxes/ contains a script that constructs initial coordinates for RSFE computation from the equilibrated boxes. Details on how to use this are stored in data/make_overlapping_boxes/docu.txt.
 To run this script you need to install mdtraj
