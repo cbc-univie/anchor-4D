@@ -29,7 +29,7 @@ pip install .
 
 ## Data and initial coordinates 
 
-The data folder contains pdb files for all equilibrated small solute boxes we used for ASFE calculations in the paper. The data/make_overlapping_boxes/ contains a script that constructs initial coordinates for RSFE computation from the equilibrated boxes. Details on how to use this are stored in data/make_overlapping_boxes/docu.txt.
+The data folder contains pdb files for all equilibrated small solute boxes we used for ASFE calculations. The data/make_overlapping_boxes/ contains a script that constructs initial coordinates for RSFE computation from the equilibrated boxes. Details on how to use this are stored in data/make_overlapping_boxes/docu.txt.
 To run this script you need to install mdtraj
 
 ```
@@ -66,7 +66,7 @@ Before running the analysis, make sure the required dependencies are installed:
 mamba install -c conda-forge pymbar mdtraj seaborn tqdm
 ```
 
-The free energy calculation can be performed using either the pairwise BAR or MBAR method (in this application, MBAR can sometimes produce incorrect results and/or fail to converge; in such cases you can apply the mbar_filtered method, see pre-print and `calculate_asfe.py` for more details)
+The free energy calculation can be performed using either the pairwise BAR or MBAR method (in this application, MBAR can sometimes produce incorrect results and/or fail to converge; in such cases you can apply the mbar_filtered method, see `calculate_asfe.py` for more details)
 Free energy calculations can be performed using the provided `run_analysis.sh` script. 
 Make sure to set the correct `base` directory path inside the script.
 
