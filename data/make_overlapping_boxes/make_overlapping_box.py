@@ -1,17 +1,19 @@
 import numpy as np
-
-WATER_RESNAMES = {"HOH", "WAT", "SOL"}
-
 import mdtraj as md
 import numpy as np
 import sys
 import os
+import yaml
+
+
+WATER_RESNAMES = {"HOH", "WAT", "SOL"}
 
 """
 Recenter the solutes in equilibrated boxes to construct overlapping boxes later.
 First, the equilibrated box pdbs have to be present in the target directory.
 Then, execute this script with
-     python recenter_solute.py toluene phenol
+     python recenter_solute.py
+The script uses the specs.yaml file to get the solute names, anchor/helper atoms, and output path.
 """
 
 
@@ -274,8 +276,6 @@ def merge_aligned_solutes(
 # ------------------------------------------------------------
 
 if __name__ == "__main__":
-    import os
-    import yaml
 
     # --- Load specs from YAML ---
     with open("specs.yaml", "r") as f:
