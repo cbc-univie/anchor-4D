@@ -29,16 +29,16 @@ def set_position_restraint(add_restraint=True, pdb: PDBFile = None, atom_species
         Parameters:
         - add_restraint (bool): If True, adds the restraint; if False, does nothing.
         - atom_species (str): The name of the atom species to which the restraint will be applied.
+        - residue_name (str): The name of the residue to which the restraint will be applied.
         - force_constant (float): The force constant for the restraint in kcal/mol/A^2.
+        - r_0 (float): The equilibrium distance for the restraint in nanometers.
     """
 
 
     if not add_restraint:
         return
     print(">>> position restraint is being added")
-    # restraint = CustomExternalForce(
-    #     "k * periodicdistance(x, y, z, x0, y0, z0)^2"
-    # )
+
     restraint = CustomExternalForce("0.5 * k * (periodicdistance(x, y, z, x0, y0, z0) - r0)^2")
 
     k_value = force_constant * unit.kilocalories_per_mole / unit.angstrom**2
@@ -48,9 +48,6 @@ def set_position_restraint(add_restraint=True, pdb: PDBFile = None, atom_species
     restraint.addGlobalParameter("r0", r_value)
     system.addForce(restraint)
 
-    # Force constant (kJ/mol/nm^2)
-    
-    # restraint.addGlobalParameter("k", k_value)
 
     # Parameters for anchor position
     restraint.addPerParticleParameter("x0")
@@ -142,7 +139,7 @@ if os.path.exists(trajectory_filename):
 # Load the PDB file
 pdb = PDBFile(pdb_file)
 
-# Define atom groups for the alchemical region
+
 # Define atom groups based on residue names
 atom_groups = torch.zeros(len(pdb.positions), dtype=torch.long)
 
@@ -166,7 +163,6 @@ if not torch.any(atom_groups == 1):
 temperature = 300 * unit.kelvin
 pressure = 1.0 * unit.atmosphere
 friction = 1.0 / unit.picoseconds
-# simulation_time =  1.0 * unit.nanoseconds #1.0 * unit.nanoseconds
 save_interval = 0.25 * unit.picoseconds
 
 # Initialize the CUDA platform
@@ -190,7 +186,7 @@ system = potential.createSystem(pdb.topology)
 # ------------------------------------------------------------
 # ------------------------------------------------------------
 # ------------------------------------------------------------
-# Positions restraint for C, O atoms in solutes
+# Positions restraint for anchor atoms in solutes
 # ------------------------------------------------------------
 set_position_restraint(add_restraint = add_restraint, pdb=pdb, atom_species = anchor_sol1, residue_name = "SO1", force_constant = force_constant)
 set_position_restraint(add_restraint = add_restraint, pdb=pdb, atom_species = anchor_sol2, residue_name = "SO2", force_constant = force_constant)
