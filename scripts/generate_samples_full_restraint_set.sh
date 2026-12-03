@@ -19,7 +19,7 @@ tag="v1"
 specs_file="../../../specs.yaml"
 
 # Script path
-script_path="../../../../scripts/sample_states.py"
+script_path="../../../../scripts/sample_states_full_restraint_set.py"
 
 # Input PDB file
 ############ for production runs
