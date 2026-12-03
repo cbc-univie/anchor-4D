@@ -1,0 +1,272 @@
+toluene_cyclohexane:
+  sol1: "toluene"
+  sol2: "cyclohexane"
+  a1_sol1: "CZ"
+  a2_sol1: "CG"
+  a3_sol1: "CD1"
+  a1_sol2: "C1"
+  a2_sol2: "C4"
+  a3_sol2: "C5"
+
+methanol_ethanol:
+  sol1: "methanol"
+  sol2: "ethanol"
+  a1_sol1: "C"
+  a2_sol1: "OH"
+  a3_sol1: "HO"
+  a1_sol2: "C1"
+  a2_sol2: "C2"
+  a3_sol2: "O"
+
+
+methane_ethane:
+  sol1: "methane"
+  sol2: "ethane"
+  a1_sol1: "H"
+  a2_sol1: "C1"
+  a3_sol1: "H2"
+  a1_sol2: "C1"
+  a2_sol2: "C2"
+  a3_sol2: "H6"
+
+methanol_methane:
+  sol1: "methanol"
+  sol2: "methane"
+  a1_sol1: "OH"
+  a2_sol1: "C"
+  a3_sol1: "H2"
+  a1_sol2: "H"
+  a2_sol2: "C1"
+  a3_sol2: "H2"
+
+ejm_54_ejm_31:
+  sol1: "ejm_42"
+  sol2: "ejm_31"
+  a1_sol1: "C11"
+  a2_sol1: "C4"
+  a3_sol1: "N1"
+  a1_sol2: "C11"
+  a2_sol2: "C4"
+  a3_sol2: "N1"
+
+ejm_54_ejm_42:
+  sol1: "ejm_42"
+  sol2: "ejm_31"
+  a1_sol1: "C11"
+  a2_sol1: "C4"
+  a3_sol1: "N1"
+  a1_sol2: "C11"
+  a2_sol2: "C4"
+  a3_sol2: "N1"
+
+ejm_42_ejm_31:
+  sol1: "ejm_42"
+  sol2: "ejm_31"
+  a1_sol1: "C11"
+  a2_sol1: "C4"
+  a3_sol1: "N1"
+  a1_sol2: "C11"
+  a2_sol2: "C4"
+  a3_sol2: "N1"
+
+ser_ala:
+  sol1: "ser"
+  sol2: "ala"
+  a1_sol1: "N"
+  a2_sol1: "CA"
+  a3_sol1: "C"
+  a1_sol2: "N"
+  a2_sol2: "CA"
+  a3_sol2: "C"
+
+ethanol_methane:
+  sol1: "ethanol"
+  sol2: "methane"
+  a1_sol1: "C2"
+  a2_sol1: "C1"
+  a3_sol1: "H"
+  a1_sol2: "H"
+  a2_sol2: "C1"
+  a3_sol2: "H2"
+
+methylthiol_ethane:
+  sol1: "methylthiol"
+  sol2: "ethane"
+  a1_sol1: "S1"
+  a2_sol1: "C1"
+  a3_sol1: "H4"
+  a1_sol2: "C1"
+  a2_sol2: "C2"
+  a3_sol2: "H6"
+
+phenol_ethane:
+  sol1: "phenol"
+  sol2: "ethane"
+  a1_sol1: "CZ"
+  a2_sol1: "CG"
+  a3_sol1: "CD2"
+  a1_sol2: "C1"
+  a2_sol2: "C2"
+  a3_sol2: "H6"
+
+
+toluene_tetrahydrofurane:
+  sol1: "toluene"
+  sol2: "tetrahydrofurane"
+  a1_sol1: "CE1"
+  a2_sol1: "CE2"
+  a3_sol1: "CD2"
+  a1_sol2: "C4"
+  a2_sol2: "C3"
+  a3_sol2: "C2"
+
+
+acetone_acetamide:
+  sol1: "acetone"
+  sol2: "acetamide"
+  a1_sol1: "O"
+  a2_sol1: "C2"
+  a3_sol1: "C1"
+  a1_sol2: "O"
+  a2_sol2: "C2"
+  a3_sol2: "C1"
+
+toluene_phenol:
+  sol1: "toluene"
+  sol2: "phenol"
+  a1_sol1: "CZ"
+  a2_sol1: "CG"
+  a3_sol1: "CD2"
+  a1_sol2: "CZ"
+  a2_sol2: "CG"
+  a3_sol2: "CD2"
+
+ethane_water:
+  sol1: "ethane"
+  sol2: "water"
+  a1_sol1: "C1"
+  a2_sol1: "C2"
+  a3_sol1: "H6"
+  a1_sol2: "H"
+  a2_sol2: "O"
+  a3_sol2: "H2"
+
+
+# sol1:
+#   sol1: "methane"
+#   anchor1: "C1"
+#   helper1: "H2"
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
+
+# sol1:
+#   sol1: "water"
+#   anchor1: "O"  
+#   helper1: "H2" # won't work with H, immediate crash at lambda = 1
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
+
+# sol1:
+#   sol1: "toluene"
+#   anchor1: "CZ"
+#   helper1: "CG"
+# sol2:
+#   sol2: "tetrahydrofurane"
+#   anchor2: "O"
+#   helper2: "C2"
+
+# sol1:
+#   sol1: "acetone"
+#   anchor1: "C1"
+#   helper1: "O"
+# sol2:
+#   sol2: "acetamide"
+#   anchor2: "C1"
+#   helper2: "O"
+
+# sol1:
+#   sol1: "methylthiol"
+#   anchor1: "C1"
+#   helper1: "S1"
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
+
+
+# sol1:
+#   sol1: "phenol"
+#   anchor1: "CZ"
+#   helper1: "CG"
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
+
+
+# sol1:
+#   sol1: "ethanol"
+#   anchor1: "C2"
+#   helper1: "C1"
+# sol2:
+#   sol2: "methane"
+#   anchor2: "C1"
+#   helper2: "H2"
+
+
+# sol1:
+#   sol1: "methane"
+#   anchor1: "C1"
+#   helper1: "H2"
+# sol2:
+#   sol2: "ethanol"
+#   anchor2: "C2"
+#   helper2: "C1"
+
+
+
+# sol1:
+#   sol1: "water"
+#   anchor1: "O"  
+#   helper1: "H"
+# sol2:
+#   sol2: "ethane"
+#   anchor2: "C1"
+#   helper2: "C2"
+
+
+
+# sol1:
+#   sol1: "toluene"
+#   anchor1: "CZ"
+#   helper1: "CG"
+# sol2:
+#   sol2: "phenol"
+#   anchor2: "CZ"
+#   helper2: "CG"
+
+
+
+
+# sol1:
+#   sol1: "ethane"
+#   anchor1: "C1"
+#   helper1: "C2"
+# sol2:
+#   sol2: "methanol"
+#   anchor2: "C"
+#   helper2: "OH"
+
+
+# sol1:
+#   sol1: "ethane"
+#   anchor1: "C1"
+#   helper1: "C2"
+# sol2:
+#   sol2: "water"
+#   anchor2: "O"
+#   helper2: "H"
