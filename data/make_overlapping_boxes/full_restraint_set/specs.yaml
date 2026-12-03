@@ -1,0 +1,223 @@
+sol1:
+  sol1: "toluene"
+  a1: "CZ"
+  a2: "CG"
+  a3: "CD1"
+sol2:
+  sol2: "cyclohexane"
+  a1: "C1"
+  a2: "C4"
+  a3: "C5"
+
+# sol1:
+#   sol1: "methanol"
+#   a1: "C"
+#   a2: "OH"
+#   a3: "HO"
+# sol2:
+#   sol2: "ethanol"
+#   a1: "C1"
+#   a2: "C2"
+#   a3: "O"
+
+# sol1:
+#   sol1: "methane"
+#   a1: "H"
+#   a2: "C1"
+#   a3: "H2"
+# sol2:
+#   sol2: "ethane"
+#   a1: "C1"
+#   a2: "C2"
+#   a3: "H6"
+
+
+# sol1:
+#   sol1: "methanol"
+#   a1: "OH"
+#   a2: "C"
+#   a3: "H2"
+# sol2:
+#   sol2: "methane"
+#   a1: "H"
+#   a2: "C1"
+#   a3: "H2"
+
+# sol1:
+#   sol1: "ejm_42"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+# sol2:
+#   sol2: "ejm_54"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+
+# sol1:
+#   sol1: "ejm_31"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+# sol2:
+#   sol2: "ejm_54"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+
+# sol1:
+#   sol1: "ejm_31"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+# sol2:
+#   sol2: "ejm_42"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+
+# sol1:
+#   sol1: "ejm_54"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+# sol2:
+#   sol2: "ejm_42"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+
+# sol1:
+#   sol1: "ejm_54"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+# sol2:
+#   sol2: "ejm_31"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+
+# sol1:
+#   sol1: "ejm_42"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+# sol2:
+#   sol2: "ejm_31"
+#   a1: "C11"
+#   a2: "C4"
+#   a3: "N1"
+
+# sol1:
+#   sol1: "ser"
+#   a1: "N"
+#   a2: "CA"
+#   a3: "C"
+# sol2:
+#   sol2: "ala"
+#   a1: "N"
+#   a2: "CA"
+#   a3: "C"
+
+# sol1:
+#   sol1: "toluene"
+#   a1: "CE1"
+#   a2: "CE2"
+#   a3: "CD2"
+# sol2:
+#   sol2: "tetrahydrofurane"
+#   a1: "C4"
+#   a2: "C3"
+#   a3: "C2"
+
+
+# sol1:
+#   sol1: "acetone"
+#   a1: "O"
+#   a2: "C2"
+#   a3: "C1"
+# sol2:
+#   sol2: "acetamide"
+#   a1: "O"
+#   a2: "C2"
+#   a3: "C1"
+
+# sol1:
+#   sol1: "toluene"
+#   a1: "CZ"
+#   a2: "CG"
+#   a3: "CD2"
+# sol2:
+#   sol2: "phenol"
+#   a1: "CZ"
+#   a2: "CG"
+#   a3: "CD2"
+
+# sol1:
+#   sol1: "ethane"
+#   a1: "C1"
+#   a2: "C2"
+#   a3: "H6"
+# sol2:
+#   sol2: "water"
+#   a1: "H"
+#   a2: "O"
+#   a3: "H2"
+
+# sol1:
+#   sol1: "methane"
+#   a1: "H"
+#   a2: "C1"
+#   a3: "H2"
+# sol2:
+#   sol2: "ethane"
+#   a1: "C1"
+#   a2: "C2"
+#   a3: "H6"
+
+# sol1:
+#   sol1: "methylthiol"
+#   a1: "S1"
+#   a2: "C1"
+#   a3: "H4"
+# sol2:
+#   sol2: "ethane"
+#   a1: "C1"
+#   a2: "C2"
+#   a3: "H6"
+
+# sol1:
+#   sol1: "ethanol"
+#   a1: "C2"
+#   a2: "C1"
+#   a3: "H"
+# sol2:
+#   sol2: "methane"
+#   a1: "H"
+#   a2: "C1"
+#   a3: "H2"
+
+# sol1:
+#   sol1: "phenol"
+#   a1: "CZ"
+#   a2: "CG"
+#   a3: "CD2"
+# sol2:
+#   sol2: "ethane"
+#   a1: "C1"
+#   a2: "C2"
+#   a3: "H6"
+
+# sol1:
+#   sol1: "water"
+#   a1: "H"
+#   a2: "O"
+#   a3: "H2"
+# sol2:
+#   sol2: "ethane"
+#   a1: "C1"
+#   a2: "C2"
+#   a3: "H6"
+
+

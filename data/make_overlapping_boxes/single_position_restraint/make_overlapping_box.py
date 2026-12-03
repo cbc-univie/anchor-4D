@@ -288,7 +288,7 @@ if __name__ == "__main__":
     sol2 = specs["sol2"]["sol2"]
     anchor2 = specs["sol2"]["anchor2"]
     helper2 = specs["sol2"]["helper2"]
-    path = "../" + sol1 + "_" + sol2 + "/input/"
+    path = "../../" + sol1 + "_" + sol2 + "/input/"
     
     if not os.path.exists(path):
         os.makedirs(path)
