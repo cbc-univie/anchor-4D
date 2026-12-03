@@ -5,12 +5,9 @@ base_dir="../data"
 
 
 ########### System specs
-system_name="acetone_acetamide" #"ethane_water"
-anchor_sol1="C1"
-anchor_sol2="C1"
-run=4
+system_name="ethane_water" #toluene_tetrahydrofurane
+run=1
 sim_len=1000  # in ps
-add_restraint=1
 #########################
 
 
@@ -19,16 +16,19 @@ default_dtype='float32' #float64
 shifting_style="linear_to_cutoff"
 timestep=0.001
 tag="v1"
+specs_file="../../../specs.yaml"
 
 # Script path
 script_path="../../../../scripts/sample_states.py"
 
 # Input PDB file
 ############ for production runs
-# pdb_file="../../input/${system_name}_waterbox_equil.pdb"
-pdb_file="../../input/${system_name}_overlapping_box.pdb"
+
+pdb_file="../../input_helper/${system_name}_overlapping_box_with_helper.pdb"
+
+
+
 output_dir="${base_dir}/${system_name}/${shifting_style}_${default_dtype}_run${run}/trajs/"
-# lamb_values=( 0.0 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.0 )
 
 
 
@@ -36,6 +36,7 @@ lamb_values=( 0.0 0.05263158 0.10526316 0.15789474 0.21052632
        0.26315789 0.31578947 0.36842105 0.42105263 0.47368421 
        0.52631579 0.57894737 0.63157895 0.68421053 0.73684211
        0.78947368 0.84210526 0.89473684 0.94736842 1.0 )
+
 
 
 
@@ -53,7 +54,6 @@ shifting_style=$shifting_style
 run=$run
 pdb=$pdb_file
 timestep=$timestep ps
-add_restraint=$add_restraint
 EOF
 
 cd "$output_dir" || exit
@@ -78,7 +78,7 @@ source ~/miniconda3/etc/profile.d/conda.sh
 conda activate anchor-4D
 
 # Execute the script
-python $script_path --lamb $lamb --pdb $pdb_file --sim_len $sim_len --anchor_sol1 $anchor_sol1 --anchor_sol2 $anchor_sol2 --shifting $shifting_style --model_size $model_size --default_dtype $default_dtype --timestep $timestep --tag $tag --add_restraint $add_restraint
+python $script_path --system_name $system_name --lamb $lamb --sim_len $sim_len --timestep $timestep --pdb $pdb_file --shifting $shifting_style --model_size $model_size --default_dtype $default_dtype --tag $tag --specs_file $specs_file
 EOF
 
     # Submit the job to SLURM

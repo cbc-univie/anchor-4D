@@ -1,7 +1,7 @@
 #!/bin/bash
-#SBATCH --job-name=ethane_water_no_restraint 
-#SBATCH --output=ethane_water_no_restraint.log
-#SBATCH --error=ethane_water_no_restraint.err
+#SBATCH --job-name=ethane_water
+#SBATCH --output=ethane_water.log
+#SBATCH --error=ethane_water.err
 #SBATCH -p ADA
 
 # Load Conda ########################################
@@ -11,7 +11,7 @@ conda activate anchor-4D
 base_dir='..'
 shifting_style="linear_to_cutoff"
 default_dtype="float32"
-# run=1
+run=1
 
 # example usage
 # sbatch run_analysis.sh --system_name toluene_phenol --version v1 --method bar --run 1
@@ -70,9 +70,8 @@ trap "rm -f $lock_file" EXIT
 mkdir -p ${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run${run}/analysis_${version}
 cd ${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run${run}/analysis_${version}
 
-input_dir="${base_dir}/data/${system_name}/${shifting_style}_${default_dtype}_run${run}/input"
 traj_dir="../trajs"
-pdb_file="../../input/${system_name}_overlapping_box.pdb"
+pdb_file="../../input_helper/${system_name}_overlapping_box_with_helper.pdb"
 trajectory_template="${traj_dir}/trajectory_lambda_{:.4f}_${version}.dcd"
 lamb_values=( 0.0 0.05263158 0.10526316 0.15789474 0.21052632
        0.26315789 0.31578947 0.36842105 0.42105263 0.47368421 

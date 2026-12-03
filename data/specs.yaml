@@ -40,7 +40,7 @@ methanol_methane:
   a3_sol2: "H2"
 
 ejm_54_ejm_31:
-  sol1: "ejm_42"
+  sol1: "ejm_54"
   sol2: "ejm_31"
   a1_sol1: "C11"
   a2_sol1: "C4"
@@ -50,8 +50,8 @@ ejm_54_ejm_31:
   a3_sol2: "N1"
 
 ejm_54_ejm_42:
-  sol1: "ejm_42"
-  sol2: "ejm_31"
+  sol1: "ejm_54"
+  sol2: "ejm_42"
   a1_sol1: "C11"
   a2_sol1: "C4"
   a3_sol1: "N1"

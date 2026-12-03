@@ -225,6 +225,8 @@ def calculate_free_energies(
             atom_groups[i] = 1  # Group for lignad1
         elif residue_name in {"SO2"}:
             atom_groups[i] = 2  # Group for ligand2
+        elif residue_name in {"DUM"}:
+            atom_groups[i] = 3  # Group for helper atoms (always decoupled)
         else:
             atom_groups[i] = 0  # Group for solvent
 
