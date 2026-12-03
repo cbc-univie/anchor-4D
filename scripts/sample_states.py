@@ -36,6 +36,7 @@ def set_position_restraint(add_restraint=True, pdb: PDBFile = None, atom_species
 
 
     if not add_restraint:
+        print(">>> position restraint is not added")
         return
     print(">>> position restraint is being added")
 
@@ -107,6 +108,9 @@ parser.add_argument(
 parser.add_argument(
     "--anchor_sol2", type=str, required=True, help="Anchor atom for solute 2."
 )
+parser.add_argument(
+    "--add_restraint", type=int, required=False, default=False, help="Whether to add position restraint to the anchor atoms."
+)
 
 args = parser.parse_args()
 
@@ -119,7 +123,11 @@ default_dtype = args.default_dtype
 timestep = args.timestep * unit.picoseconds #0.0005
 tag = args.tag
 simulation_time = float(args.sim_len) * unit.picoseconds  # Convert to picoseconds
-add_restraint = True
+add_restraint = args.add_restraint
+if add_restraint==1:
+    add_restraint = True
+else:
+    add_restraint = False
 force_constant = 100.0  # in kcal/mol/A^2
 
 anchor_sol1 = args.anchor_sol1

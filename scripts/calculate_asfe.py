@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 import pymbar
 from openmm import unit, VerletIntegrator, Context
 from openmm.app import PDBFile, DCDFile
@@ -70,10 +71,11 @@ def plot_overlap(overlap_matrix, lambda_values, output_file):
         Array of lambda values.
     """
     plt.figure(figsize=(10, 8))
+    annot = np.where(overlap_matrix == 0, "", np.round(overlap_matrix, 2))
     sns.heatmap(
         overlap_matrix,
-        annot=True,
-        fmt=".2f",
+        annot=annot,
+        fmt="",
         xticklabels=[f"{lamb:.2f}" for lamb in lambda_values],
         yticklabels=[f"{lamb:.2f}" for lamb in lambda_values],
         cmap="coolwarm",
@@ -252,6 +254,11 @@ def calculate_free_energies(
     all_samples = []
     all_box_vectors = []
     N_ks = []
+
+    n=len(lambda_values)
+    overlap_matrix_full = np.zeros((n+1, n+1))
+    overlap_matrix_full[0, 1:] = sorted(lambda_values)
+    overlap_matrix_full[1:, 0] = sorted(lambda_values)
         
     # go once through this loop for mbar; for pairwise bar all pairs will be evaluated separately        
     for i in tqdm(repeat_dG_calculation):
@@ -275,6 +282,15 @@ def calculate_free_energies(
             print(f"processing lambda pair {lambda_pair}")
             pairwise_lambdas.append(lambda_pair)
             lambda_values_processed = lambda_pair
+
+            cache_file = f"u_kn_Nk_{lambda_pair[0]:.8f}_{lambda_pair[1]:.8f}.pkl"
+            if os.path.exists(cache_file):
+                with open(cache_file, "rb") as f:
+                    data = pickle.load(f)
+                    u_kn = data["u_kn"]
+                    print(f"BAR results found. Loaded u_kn from cache. u_kn shape: {u_kn.shape}")
+                    N_k_array = data["N_k_array"]
+                    compute_ukn = False
 
         elif method == "mbar" or method == "mbar_filtered":
             lambda_values_processed = lambda_values
@@ -367,6 +383,10 @@ def calculate_free_energies(
                 
         try:
             mbar = pymbar.MBAR(u_kn, N_k_array, initialize='zeros', verbose=True)
+
+            # for pairwise BAR overlap
+            
+
             if method == "mbar":
                 overlap_matrix = mbar.compute_overlap()["matrix"]
                 weight_matrix = mbar.W_nk
@@ -430,14 +450,36 @@ def calculate_free_energies(
                 
             elif method == "bar":
 
+
                 r = mbar.compute_free_energy_differences()
                 # print(f"Free energy differences: {r['Delta_f']}")
                 # print(f"Uncertainties: {r['dDelta_f']}")
                 pairwise_dGs.append(r)
-            
+
+                #########################################################################################################################
+                # add pairwise plots
+                overlap_matrix = mbar.compute_overlap()["matrix"]
+                weight_matrix = mbar.W_nk
+                lambda_values_str = "".join([f"_{lamb:.4f}" for lamb in list(lambda_values_processed)])
+                overlap_matrix_full[i+1, i+1] = overlap_matrix[0, 0]  # overlap of state i with state i+1
+                overlap_matrix_full[i+2, i+2] = overlap_matrix[0, 0]
+                overlap_matrix_full[i+1, i+2] = overlap_matrix[1, 0]  # overlap of state i+1 with state i (symmetric)
+                overlap_matrix_full[i+2, i+1] = overlap_matrix[1, 0]
+                print("Plotting overlap matrix per pair...")
+                plot_overlap(overlap_matrix, lambda_values_processed, f"overlap_matrix_{method}{lambda_values_str}.png")
+                print("Plotting weight matrix per pair...")
+                plot_weight_matrix(weight_matrix, lambda_values_processed, weight_matrix.shape[1], f"weight_matrix_{method}{lambda_values_str}.png")
+                #########################################################################################################################
+
         except Exception as e:
             raise RuntimeError(f"Error during {method} calculation: {e}")
-                
+
+    if method == "bar":
+        print("Plotting complete overlap matrix...")
+        plot_overlap(overlap_matrix_full[1:, 1:], lambda_values, f"overlap_matrix_{method}_full.png")
+        df = pd.DataFrame(overlap_matrix_full)
+        df.to_csv("pairwise_overlap.csv", index=False, header=False)        
+
     total_pairwise_dG = sum([r["Delta_f"][0, 1] for r in pairwise_dGs])
     print("\n##################################################")
     print(f"Sum of pairwise dGs: {total_pairwise_dG:.2f} kT")

@@ -5,11 +5,12 @@ base_dir="../data"
 
 
 ########### System specs
-system_name="methane_ethane"
+system_name="acetone_acetamide" #"ethane_water"
 anchor_sol1="C1"
 anchor_sol2="C1"
-run=1
+run=4
 sim_len=1000  # in ps
+add_restraint=1
 #########################
 
 
@@ -52,6 +53,7 @@ shifting_style=$shifting_style
 run=$run
 pdb=$pdb_file
 timestep=$timestep ps
+add_restraint=$add_restraint
 EOF
 
 cd "$output_dir" || exit
@@ -69,14 +71,14 @@ for lamb in "${lamb_values[@]}"; do
 #SBATCH --job-name=r${lamb}_${system_name}_${shifting_style}_${tag}   # Job name
 #SBATCH --output=r${lamb}_${tag}.log                # Output log file
 #SBATCH --error=r${lamb}_${tag}.err                 # Error log file
-#SBATCH -p 4090
+#SBATCH -p 4090,ADA
 
 # Load any required modules
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate anchor-4D
 
 # Execute the script
-python $script_path --lamb $lamb --pdb $pdb_file --sim_len $sim_len --anchor_sol1 $anchor_sol1 --anchor_sol2 $anchor_sol2 --shifting $shifting_style --model_size $model_size --default_dtype $default_dtype --timestep $timestep --tag $tag
+python $script_path --lamb $lamb --pdb $pdb_file --sim_len $sim_len --anchor_sol1 $anchor_sol1 --anchor_sol2 $anchor_sol2 --shifting $shifting_style --model_size $model_size --default_dtype $default_dtype --timestep $timestep --tag $tag --add_restraint $add_restraint
 EOF
 
     # Submit the job to SLURM
