@@ -1,0 +1,10 @@
+scripts/*err
+scripts/*log
+scripts/lock
+
+tests/
+debugging/
+
+data/make_overlapping_boxes/old_scripts
+
+data/

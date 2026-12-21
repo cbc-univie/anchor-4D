@@ -1,7 +1,7 @@
 #!/bin/bash
-#SBATCH --job-name=methanol_ethanol3 
-#SBATCH --output=methanol_ethanol3.log
-#SBATCH --error=methanol_ethanol3.err
+#SBATCH --job-name=ethane_water_no_restraint 
+#SBATCH --output=ethane_water_no_restraint.log
+#SBATCH --error=ethane_water_no_restraint.err
 #SBATCH -p ADA
 
 # Load Conda ########################################
@@ -14,7 +14,7 @@ default_dtype="float32"
 # run=1
 
 # example usage
-# sbatch run_analysis.sh --system_name toluene_tetrahydrofurane --version v1 --method bar --run 1
+# sbatch run_analysis.sh --system_name toluene_phenol --version v1 --method bar --run 1
 
 ###########################
 # Parse labeled arguments #
@@ -81,7 +81,7 @@ lamb_values=( 0.0 0.05263158 0.10526316 0.15789474 0.21052632
 
 temperature=300
 
-script_path="../../../../scripts/calculate_asfe.py"
+script_path="../../../../scripts/calculate_rsfe_single_position_restraint.py"
 echo "Script path: $script_path"
 ###########################
 # Build Python command

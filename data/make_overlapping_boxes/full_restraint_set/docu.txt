@@ -1,0 +1,17 @@
+in the specs.yaml file, the overlapping solutes and each three anchors must be defined.
+
+anchor atoms 1 will be overlapped
+other anchor atoms are used to align the solutes in rotation
+the script also places helper atoms in the simulation box to define restraints
+
+to produce pdb files by executing the make_overlapping_box_with_helper.py script
+-- python make_overlapping_box_with_helper.py
+
+this will
+    1) make the folder data/solute1_solute2/input_helper/ (the script exits if it already exists)
+    2) save both separately equilibrated pdb boxes (for each solute, used from data/equilibrated_boxes) after recentering the solute
+    3) save two final pdbs with both overlapping solutes to the same folder:
+        3.1) one only containing aligned solutes and water, named solute1_solute2_overlapping_box.pdb
+        3.2) one containing aligned solutes, water and helper atoms, named solute1_solute2_overlapping_box_with_helper.pdb
+
+        Three helper atoms (H1, H2, H3) are added to the pdb with residue name DUM.
