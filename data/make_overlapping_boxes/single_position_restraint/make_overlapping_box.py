@@ -301,13 +301,13 @@ if __name__ == "__main__":
     recenter_solute_mdtraj_no_bonds(
             input_pdb=f"../../equilibrated_boxes/{sol1}/input/{sol1}_waterbox_equil.pdb",
             output_pdb=f"{sol1}_waterbox_equil_recentered.pdb",
-            anchor_selection="resname UNK",
+            anchor_selection="resname UNK or resname UNL",
             save_sol_as = "SO1"
         )
     recenter_solute_mdtraj_no_bonds(
             input_pdb=f"../../equilibrated_boxes/{sol2}/input/{sol2}_waterbox_equil.pdb",
             output_pdb=f"{sol2}_waterbox_equil_recentered.pdb",
-            anchor_selection="resname UNK",
+            anchor_selection="resname UNK or resname UNL",
             save_sol_as = "SO2"
         )
 
