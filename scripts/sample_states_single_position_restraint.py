@@ -109,7 +109,7 @@ parser.add_argument(
     "--anchor_sol2", type=str, required=True, help="Anchor atom for solute 2."
 )
 parser.add_argument(
-    "--add_restraint", type=int, required=False, default=False, help="Whether to add position restraint to the anchor atoms."
+    "--add_restraint", type=int, required=False, default=1, help="Whether to add position restraint to the anchor atoms (1 = yes, 0 = no). Default: 1."
 )
 
 args = parser.parse_args()

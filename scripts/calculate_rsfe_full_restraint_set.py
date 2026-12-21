@@ -293,6 +293,9 @@ def calculate_free_energies(
                     print(f"BAR results found. Loaded u_kn from cache. u_kn shape: {u_kn.shape}")
                     N_k_array = data["N_k_array"]
                     compute_ukn = False
+            else:
+                # reset for every pair, otherwise u_kn of the previous (cached) pair would be reused
+                compute_ukn = True
 
         elif method == "mbar" or method == "mbar_filtered":
             lambda_values_processed = lambda_values
