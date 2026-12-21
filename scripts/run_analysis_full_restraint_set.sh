@@ -14,7 +14,7 @@ default_dtype="float32"
 run=1
 
 # example usage
-# sbatch run_analysis.sh --system_name toluene_phenol --version v1 --method bar --run 1
+# sbatch run_analysis_full_restraint_set.sh --system_name toluene_phenol --version v1 --method bar --run 1
 
 ###########################
 # Parse labeled arguments #
